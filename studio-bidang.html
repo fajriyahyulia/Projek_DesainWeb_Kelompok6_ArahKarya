@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio praktik | ArahKarya</title>
+  <script src="js/storage.js"></script>
+  <script src="js/access.js"></script><link rel="icon" href="assets/logo/favicon.png">
+<link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/responsive.css"><link rel="stylesheet" href="css/polish.css">
+<link rel="stylesheet" href="css/arahkarya.css"><script>try{const t=JSON.parse(localStorage.getItem('arahkarya_theme'));document.documentElement.dataset.bsTheme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch(e){}</script><script>
+    const requested = new URLSearchParams(location.search).get('bidang');
+    if (requested === 'pengembangan-web') location.replace('studio-praktik.html');
+    else if (!['desain-grafis','analisis-data','analisis-bisnis','konten-komunikasi','studi-kasus-kesehatan'].includes(requested)) location.replace('simulasi.html');
+    </script></head><body data-page="simulasi">
+<div id="site-nav"></div><main class="container studio-page" id="main" tabindex="-1">
+<a class="quiet-link" href="simulasi.html">← Semua simulasi</a>
+<header class="project-header"><div><p class="ak-eyebrow" id="studio-field"></p><h1 id="studio-h"></h1><p id="studio-sub"></p></div><div class="project-byline"><span class="client-avatar" aria-hidden="true" id="client-avatar"></span><div><strong id="client-name"></strong><small id="project-meta"></small></div></div></header>
+<nav aria-label="Bagian studio" class="project-switch"><button id="show-project" type="button" aria-pressed="true">Proyek praktik</button><button id="show-quiz" type="button" aria-pressed="false">Pertanyaan kasus <span id="quiz-total">0 / 2</span></button></nav>
+<section id="work-pane"><section class="assignment" aria-labelledby="assignment-title"><div class="assignment-info"><span class="assignment-label"><i class="bi bi-envelope-paper" aria-hidden="true"></i> Pesan dari klien</span><h2 id="assignment-title"></h2><p id="assignment-message"></p></div><ol class="phase-list" aria-label="Tahap proyek"><li>Draf awal</li><li>Revisi klien</li><li>Serah terima</li></ol></section><div id="revision-bench" hidden></div><nav class="mobile-work-nav" aria-label="Bagian proyek"><a href="#project-tools">Alat kerja</a><a href="#view-output">Lihat hasil ↓</a></nav><h2 class="visually-hidden" id="work-title" tabindex="-1">Proyek praktik</h2><div id="project-tools" class="work-grid"></div>
+<div class="review-area"><h2 id="review-title">Pengiriman draf</h2><div id="work-feedback" role="status"></div><div class="work-actions"><button class="btn btn-primary" id="review-project">Kirim draf ke klien</button><button class="btn btn-outline-primary" id="go-quiz">Lanjut ke pertanyaan →</button></div><div id="handover" hidden></div></div></section>
+<section id="quiz-pane" hidden><h2 id="quiz-title" tabindex="-1">Apa keputusanmu?</h2><div id="case-questions"></div><button id="revise-project" class="btn btn-outline-primary">Kembali ke proyek</button></section>
+<section class="studio-next" id="refleksi"><div><p class="ak-eyebrow">Sesudah mencoba</p><h2>Catatan pengalamanmu</h2><p id="studio-status"></p><a class="quiet-link" href="simulasi.html#pengalaman">Bandingkan pengalaman saya</a></div><div>
+ <label class="work-label mt-0" for="experience-interest">Ingin mencoba pekerjaan seperti ini lagi?</label><select id="experience-interest" class="form-select"><option value="">Pilih kesanmu</option><option>Ya, ingin mencoba lagi</option><option>Masih ingin mempertimbangkan</option><option>Lebih tertarik mencoba bidang lain</option></select>
+ <label class="work-label" for="experience-challenge">Bagian yang paling menantang</label><input class="form-control" id="experience-challenge" maxlength="160" placeholder="Ceritakan satu bagian yang terasa sulit">
+ <label class="work-label" for="reflection">Apa yang ingin kamu latih lagi?</label><textarea id="reflection" class="form-control" rows="2" maxlength="200"></textarea><div class="session-actions mt-3"><a class="quiet-link" id="plan-link" href="rencana-belajar.html"></a><a class="btn btn-outline-primary btn-sm" id="consult-link" href="komunitas.html#konsultasi">Bahas dengan mentor latihan</a></div></div></section></main>
+<div id="site-footer"></div><script src="assets/vendor/bootstrap.bundle.min.js"></script>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/projects.js"></script>
+<script src="js/project-tools.js"></script>
+<script src="js/client-work.js"></script>
+<script src="js/project-session.js"></script><script src="js/polish.js"></script></body></html>

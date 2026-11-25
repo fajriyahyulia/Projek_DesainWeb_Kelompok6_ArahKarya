@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk & Daftar | ArahKarya</title>
+  <script src="js/storage.js"></script>
+  <script src="js/access.js"></script>
+  <meta name="description" content="Masuk atau buat akun ArahKarya untuk menyimpan hasil tes dan rencana belajar.">
+  <meta name="theme-color" content="#102B5C">
+  <link rel="icon" type="image/png" href="assets/logo/favicon.png">
+  
+  
+  
+  <link href="assets/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <link href="css/components.css" rel="stylesheet">
+  <link href="css/responsive.css" rel="stylesheet">
+  <link href="css/polish.css" rel="stylesheet">
+  <script>try{const t=JSON.parse(localStorage.getItem('arahkarya_theme'));document.documentElement.dataset.bsTheme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch(e){}</script>
+<link rel="stylesheet" href="css/editorial.css">
+<link rel="stylesheet" href="css/arahkarya.css">
+</head>
+<body data-page="login">
+<div id="site-nav"></div>
+<main id="main" tabindex="-1">
+
+<div class="container ak-page-head">
+  <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Beranda</a></li><li class="breadcrumb-item active" aria-current="page">Masuk & Daftar</li></ol></nav>
+  <h1 class="h2">Masuk atau buat akun</h1>
+</div>
+<div class="container pb-4">
+  
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <div class="ak-card p-4 p-lg-5">
+        <p id="login-context" class="text-muted">Setelah masuk, kamu bisa menyusun rencana belajar, ikut konsultasi, dan menjelajahi peluang magang.</p>
+        <div id="guest-copy-choice" class="guest-copy" hidden><label><input type="checkbox" class="form-check-input me-2" id="guest-copy">Salin progres tamu ke profil saya</label><p>Hasil tes dan progres di tab ini akan disalin ke bagian profil yang masih kosong. Pilihan ini bisa kamu matikan.</p></div><p id="copy-status" role="status"></p>
+        <ul class="nav nav-tabs mb-4" id="authTabs" role="tablist">
+          <li class="nav-item" role="presentation"><button class="nav-link active" id="tab-masuk" data-bs-toggle="tab" data-bs-target="#pane-masuk" type="button" role="tab" aria-controls="pane-masuk" aria-selected="true">Masuk</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="tab-daftar" data-bs-toggle="tab" data-bs-target="#pane-daftar" type="button" role="tab" aria-controls="pane-daftar" aria-selected="false">Daftar</button></li>
+        </ul>
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="pane-masuk" role="tabpanel" aria-labelledby="tab-masuk" tabindex="0">
+            <form id="form-masuk" novalidate>
+              <div class="mb-3"><label for="m-email" class="form-label">Email</label><input type="email" class="form-control" id="m-email" autocomplete="email" required><div class="invalid-feedback">Masukkan alamat email yang valid, misalnya nama@email.com.</div></div>
+              <div class="mb-2"><label for="m-pass" class="form-label">Kata sandi</label><div class="input-group"><input type="password" class="form-control" id="m-pass" autocomplete="current-password" required minlength="8"><button class="btn btn-outline-primary" type="button" data-toggle-pass="m-pass" aria-label="Tampilkan kata sandi" aria-pressed="false"><i class="bi bi-eye" aria-hidden="true"></i></button><div class="invalid-feedback">Kata sandi minimal 8 karakter.</div></div></div>
+              <div class="text-end mb-3"><button type="button" class="btn btn-link btn-sm p-0" id="forgot-btn">Lupa kata sandi?</button></div>
+              <button class="btn btn-primary w-100 btn-lg" type="submit">Masuk</button>
+            </form>
+          </div>
+          <div class="tab-pane fade" id="pane-daftar" role="tabpanel" aria-labelledby="tab-daftar" tabindex="0">
+            <form id="form-daftar" novalidate>
+              <div class="mb-3"><label for="d-name" class="form-label">Nama panggilan</label><input type="text" class="form-control" id="d-name" autocomplete="nickname" required minlength="2" maxlength="40"><div class="invalid-feedback">Isi nama panggilan (2 sampai 40 karakter).</div></div>
+              <div class="mb-3"><label for="d-email" class="form-label">Email</label><input type="email" class="form-control" id="d-email" autocomplete="email" required><div class="invalid-feedback">Masukkan alamat email yang valid.</div></div>
+              <div class="mb-3"><label for="d-pass" class="form-label">Kata sandi</label><div class="input-group"><input type="password" class="form-control" id="d-pass" autocomplete="new-password" required minlength="8"><button class="btn btn-outline-primary" type="button" data-toggle-pass="d-pass" aria-label="Tampilkan kata sandi" aria-pressed="false"><i class="bi bi-eye" aria-hidden="true"></i></button><div class="invalid-feedback">Kata sandi minimal 8 karakter.</div></div></div>
+              <div class="mb-3"><label for="d-pass2" class="form-label">Konfirmasi kata sandi</label><div class="input-group"><input type="password" class="form-control" id="d-pass2" autocomplete="new-password" required><button class="btn btn-outline-primary" type="button" data-toggle-pass="d-pass2" aria-label="Tampilkan konfirmasi kata sandi" aria-pressed="false"><i class="bi bi-eye" aria-hidden="true"></i></button><div class="invalid-feedback" id="d-pass2-fb">Konfirmasi harus sama dengan kata sandi.</div></div></div>
+              <div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="d-agree" required><label class="form-check-label" for="d-agree">Saya setuju data akun disimpan di browser ini.</label><div class="invalid-feedback">Centang untuk melanjutkan.</div></div>
+              <button class="btn btn-primary w-100 btn-lg" type="submit">Buat Akun</button>
+            </form>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-3 my-4 text-muted small"><hr class="flex-grow-1 m-0"><span>atau</span><hr class="flex-grow-1 m-0"></div>
+        <a class="btn btn-link w-100" href="jelajahi.html" id="no-account">Lanjut tanpa akun <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="ak-card-soft p-4 p-lg-5 h-100">
+        <p class="ak-eyebrow">Manfaat akun</p>
+        <h2 class="mb-4">Simpan perjalanan eksplorasimu</h2>
+        <ul class="list-unstyled d-grid gap-3 mb-0">
+          <li class="d-flex gap-3"><span class="ak-icon-box"><i class="bi bi-clipboard-check" aria-hidden="true"></i></span><div><strong>Menyimpan hasil tes</strong><div class="text-muted small">Lihat kembali profil minat dan rekomendasimu.</div></div></li>
+          <li class="d-flex gap-3"><span class="ak-icon-box"><i class="bi bi-calendar-check" aria-hidden="true"></i></span><div><strong>Melanjutkan rencana belajar</strong><div class="text-muted small">Checklist 30 harimu tetap ada saat kembali.</div></div></li>
+          <li class="d-flex gap-3"><span class="ak-icon-box"><i class="bi bi-lightning-charge" aria-hidden="true"></i></span><div><strong>Menyimpan progres simulasi</strong><div class="text-muted small">Draf dan refleksi tugas tidak hilang.</div></div></li>
+          <li class="d-flex gap-3"><span class="ak-icon-box"><i class="bi bi-people" aria-hidden="true"></i></span><div><strong>Mengikuti forum</strong><div class="text-muted small">Pertanyaanmu tersimpan di perangkat ini.</div></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="container pb-4"><p class="small text-muted">Progres akun disimpan pada perangkat ini. Jangan gunakan kata sandi atau informasi sensitif.</p></section></main>
+<div id="site-footer"></div>
+<script src="assets/vendor/bootstrap.bundle.min.js"></script>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/login.js"></script>
+<script src="js/polish.js"></script>
+</body>
+</html>

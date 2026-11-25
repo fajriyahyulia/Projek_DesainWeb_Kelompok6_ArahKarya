@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beranda | ArahKarya</title>
+  <script src="js/storage.js"></script>
+  <script src="js/access.js"></script>
+  <meta name="description" content="ArahKarya membantu pelajar dan mahasiswa mengenali minat, mencoba simulasi tugas, dan merancang jalur karier.">
+  <meta name="theme-color" content="#102B5C">
+  <link rel="icon" type="image/png" href="assets/logo/favicon.png">
+  
+  
+  
+  <link href="assets/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <link href="css/components.css" rel="stylesheet">
+  <link href="css/responsive.css" rel="stylesheet">
+  <link href="css/polish.css" rel="stylesheet">
+  <script>try{const t=JSON.parse(localStorage.getItem('arahkarya_theme'));document.documentElement.dataset.bsTheme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch(e){}</script>
+<link rel="stylesheet" href="css/editorial.css">
+<link rel="stylesheet" href="css/arahkarya.css">
+</head>
+<body data-page="beranda">
+<div id="site-nav"></div>
+<main id="main" tabindex="-1">
+
+<div class="container"><section class="home-intro" aria-labelledby="hero-title">
+<div class="home-copy"><p class="ak-eyebrow">Eksplorasi jurusan &amp; karier</p><h1 id="hero-title">Pekerjaan apa yang ingin <em>kamu coba?</em></h1>
+<p>Mulai dari hal yang kamu sukai. Kenali minatmu, lalu rasakan sendiri seperti apa bekerja di bidang pilihanmu.</p>
+<div class="work-actions"><a href="tes-minat.html" id="cta-tes" class="btn btn-primary btn-lg">Mulai tes minat <span aria-hidden="true">→</span></a><a href="#proyek-pilihan" class="quiet-link">Coba proyek</a></div>
+<p class="home-meta">12 pertanyaan · Sekitar 8 menit · Tanpa akun</p><div id="home-resume" hidden></div></div>
+<div class="home-photo"><img src="assets/images/mahasiswa-prestasi.webp" alt="Tiga mahasiswa tersenyum sambil menunjukkan robot dan medali di meja kerja." width="1400" height="950" fetchpriority="high"></div>
+</section>
+<section id="proyek-pilihan" class="home-studio" aria-labelledby="studio-home-title"><div class="section-heading"><div><p class="ak-eyebrow">Studio praktik</p><h2 id="studio-home-title">Mulai dari satu proyek.</h2></div><a class="quiet-link" href="simulasi.html">Semua simulasi →</a></div>
+<div class="home-project-grid"><a class="featured-project" href="studio-bidang.html?bidang=desain-grafis"><img src="assets/images/kuas-warna.webp" alt="" width="1000" height="667" loading="lazy"><div><small>Desain grafis · 10 menit</small><h3>Buat poster Festival Kreatif</h3><span>Buka studio →</span></div></a>
+<div class="home-project-links" id="home-project-links"></div></div></section></div><section class="ak-section" aria-labelledby="preview-title">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-5">
+        <p class="ak-eyebrow">Pratinjau hasil</p>
+        <h2 id="preview-title" class="mb-3">Seperti apa hasil tes minatmu?</h2>
+        <p class="ak-lead mb-4">Hasilmu menampilkan profil minat, jurusan yang cocok beserta alasannya, dan langkah eksplorasi berikutnya. Hasil ini panduan awal, bukan keputusan mutlak.</p>
+        <a class="btn btn-primary" href="tes-minat.html">Dapatkan hasilmu <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a>
+      </div>
+      <div class="col-lg-7">
+        <div class="ak-card p-4">
+          <div class="d-flex justify-content-between align-items-start mb-3"><h3 class="h5 mb-0">Contoh profil minat</h3></div>
+          <div class="ak-score-row"><div class="d-flex justify-content-between small fw-semibold mb-1"><span>Kreatif & Desain</span><span>75%</span></div><div class="progress" role="progressbar" aria-label="Kreatif dan Desain 75 persen" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:75%"></div></div></div>
+          <div class="ak-score-row"><div class="d-flex justify-content-between small fw-semibold mb-1"><span>Teknologi & Logika</span><span>50%</span></div><div class="progress" role="progressbar" aria-label="Teknologi dan Logika 50 persen" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:50%"></div></div></div>
+          <div class="ak-score-row"><div class="d-flex justify-content-between small fw-semibold mb-1"><span>Komunikasi & Konten</span><span>38%</span></div><div class="progress" role="progressbar" aria-label="Komunikasi dan Konten 38 persen" aria-valuenow="38" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:38%"></div></div></div>
+          <hr>
+          <p class="small text-muted mb-2">Jurusan yang direkomendasikan dan tingkat kecocokannya</p>
+          <div class="d-flex flex-wrap gap-2"><span class="ak-badge"><i class="bi bi-1-circle" aria-hidden="true"></i>Desain Komunikasi Visual, 92</span><span class="ak-badge"><i class="bi bi-2-circle" aria-hidden="true"></i>Sistem Informasi, 78</span><span class="ak-badge"><i class="bi bi-3-circle" aria-hidden="true"></i>Ilmu Komunikasi, 74</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ak-section pt-0" aria-labelledby="feat-title">
+  <div class="container">
+    <p class="ak-eyebrow">Fitur</p>
+    <h2 id="feat-title" class="mb-4">Mau menjelajah ke mana lagi?</h2>
+    <div class="row g-3">
+      <div class="col-md-6 col-lg-4"><a class="text-decoration-none d-block h-100" href="tes-minat.html"><div class="ak-card ak-card-hover p-4 h-100"><span class="ak-icon-box mb-3"><i class="bi bi-ui-checks-grid" aria-hidden="true"></i></span><h3 class="h5">Tes minat dan bakat</h3><p class="text-muted">12 pertanyaan dengan perhitungan yang transparan.</p><span class="fw-semibold">Mulai tes <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div></a></div>
+      <div class="col-md-6 col-lg-4"><a class="text-decoration-none d-block h-100" href="jelajahi.html"><div class="ak-card ak-card-hover p-4 h-100"><span class="ak-icon-box mb-3"><i class="bi bi-grid-1x2" aria-hidden="true"></i></span><h3 class="h5">Course dan simulasi</h3><p class="text-muted">Enam bidang dengan simulasi tugas singkat.</p><span class="fw-semibold">Jelajahi <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div></a></div>
+      <div class="col-md-6 col-lg-4"><a class="text-decoration-none d-block h-100" href="hasil.html"><div class="ak-card ak-card-hover p-4 h-100"><span class="ak-icon-box mb-3"><i class="bi bi-stars" aria-hidden="true"></i></span><h3 class="h5">Hasil dan rekomendasi</h3><p class="text-muted">Jurusan dan karier beserta alasan dan perbandingan.</p><span class="fw-semibold">Lihat hasil <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div></a></div>
+      <div class="col-md-6 col-lg-4"><a class="text-decoration-none d-block h-100" href="jalur-karier.html"><div class="ak-card ak-card-hover p-4 h-100"><span class="ak-icon-box mb-3"><i class="bi bi-signpost-split" aria-hidden="true"></i></span><h3 class="h5">Jalur karier</h3><p class="text-muted">Roadmap dari pendidikan hingga karier lanjutan.</p><span class="fw-semibold">Lihat jalur <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div></a></div>
+      <div class="col-md-6 col-lg-4"><a class="text-decoration-none d-block h-100" data-guest-action="Masuk untuk menyusun rencana" href="rencana-belajar.html"><div class="ak-card ak-card-hover p-4 h-100"><span class="ak-icon-box mb-3"><i class="bi bi-calendar-check" aria-hidden="true"></i></span><h3 class="h5">Rencana belajar</h3><p class="text-muted">Checklist 4 minggu dengan progres otomatis.</p><span class="fw-semibold">Susun rencana <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div></a></div>
+      <div class="col-md-6 col-lg-4"><a class="text-decoration-none d-block h-100" data-guest-action="Masuk untuk ikut komunitas" href="komunitas.html"><div class="ak-card ak-card-hover p-4 h-100"><span class="ak-icon-box mb-3"><i class="bi bi-people" aria-hidden="true"></i></span><h3 class="h5">Konsultasi dan peluang</h3><p class="text-muted">Forum diskusi, jadwal konsultasi, dan lowongan magang.</p><span class="fw-semibold">Buka komunitas <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="ak-section pt-0" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="ak-card-gold p-4 p-lg-5 d-flex flex-column flex-lg-row gap-3 justify-content-between align-items-lg-center">
+      <div><h2 id="cta-title" class="mb-2">Siap menemukan arahmu?</h2><p class="mb-0 text-muted">Mulai tes 8 menit sekarang. Tidak perlu akun.</p></div>
+      <a class="btn btn-primary btn-lg" href="tes-minat.html">Mulai Tes Minat</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<div id="site-footer"></div>
+<script src="assets/vendor/bootstrap.bundle.min.js"></script>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/projects.js"></script>
+<script src="js/home.js"></script>
+<script src="js/polish.js"></script>
+</body>
+</html>
