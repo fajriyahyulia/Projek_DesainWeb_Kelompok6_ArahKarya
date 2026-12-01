@@ -13,7 +13,7 @@
   function metrics(pairs){return '<dl class="result-metrics">'+pairs.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl>';}
   function stamp(date){return new Date(date).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});}
   function posterPhoto(){const svg=document.querySelector('#poster svg');return svg?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.outerHTML):'';}
-  function revisedPlace(a){return lower(a.place).includes('gedung serbaguna')?'Aula Timur':'Gedung Serbaguna';}
+  function revisedPlace(a){return /gedung serbaguna|multipurpose hall/.test(lower(a.place))?'Aula Timur':'Gedung Serbaguna';}
   function stockSim(first,choice){
     const peak=peakDay(first.csv,first.day), total=peak.n+8, stock=Number(choice.portions);
     return {day:peak.day,base:peak.n,total,stock,missing:Math.max(0,total-stock),left:Math.max(0,stock-total)};
@@ -28,7 +28,7 @@
       revision:a=>'“Ruang acara pindah ke '+revisedPlace(a)+'. Tolong ganti lokasi, lalu cek lagi di pratinjau kecil. Pakai ukuran minimal 32 untuk lokasi supaya tetap terbaca saat posternya dibagikan.”',
       bench:() => '<div class="proof-grid"><figure><figcaption>Draf yang diterima panitia</figcaption><img id="first-proof" alt="Poster pengiriman pertama"></figure><figure><figcaption>Pratinjau revisi di ponsel</figcaption><img id="small-proof" alt="Poster revisi ukuran kecil"></figure></div>',
       refresh:(a,f,c,run)=>{if($('first-proof')){$('first-proof').src=run.first.proof;$('small-proof').src=posterPhoto();}},
-      checks:(a,f)=>[[lower(a.place).includes(lower(revisedPlace(f))),'Perbarui lokasi menjadi '+revisedPlace(f)+'.'],[a.sizes.place>=32,'Gunakan ukuran huruf lokasi minimal 32.']],
+      checks:(a,f)=>[[[revisedPlace(f), window.AK_TRANSLATIONS[lower(revisedPlace(f))]].filter(Boolean).some(place => lower(a.place).includes(lower(place))),'Perbarui lokasi menjadi '+revisedPlace(f)+'.'],[a.sizes.place>=32,'Gunakan ukuran huruf lokasi minimal 32.']],
       summary:a=>a.title+' · '+a.date+' · '+a.place+' · ukuran lokasi '+a.sizes.place,
       receipt:a=>'Panitia menerima poster untuk '+a.place+'. Berkas siap diunduh dari kanvas.'
     },
@@ -37,7 +37,7 @@
       revision:()=>'“Aku mau mengajak orang berdiskusi setelah melihat portofolio. Tambahkan tautan ‘Hubungi saya’ ke bagian #kontak pada halaman ini. Isi bagian itu dengan cara menghubungiku. Tolong uji juga di layar 320 piksel.”',
       bench:()=>'<div class="qa-ticket"><i class="bi bi-phone" aria-hidden="true"></i><div><strong>Uji penerimaan · HP kecil</strong><p>Ubah HTML/CSS di editor, pilih HP 320 px, lalu periksa ulang halamanmu. Kamu dapat menggunakan kontak contoh.</p></div></div>',
       checks:(a,f,c,detail)=>{const doc=new DOMParser().parseFromString(a.html,'text/html'),target=doc.getElementById('kontak');
-        return [[[...doc.querySelectorAll('a[href="#kontak"]')].some(n=>lower(n.textContent).includes('hubungi saya')) && !!target && target.textContent.trim().length>=8,'Hubungkan “Hubungi saya” ke bagian kontak yang berisi petunjuk.'],[detail?.fits320===true,'Pastikan isi halaman muat dalam uji render 320 piksel.']];},
+        return [[[...doc.querySelectorAll('a[href="#kontak"]')].some(n=>lower(n.textContent).match(/hubungi saya|contact me/i)) && !!target && target.textContent.trim().length>=8,'Hubungkan “Hubungi saya” ke bagian kontak yang berisi petunjuk.'],[detail?.fits320===true,'Pastikan isi halaman muat dalam uji render 320 piksel.']];},
       summary:a=>{const doc=new DOMParser().parseFromString(a.html,'text/html');return (doc.querySelector('h1')?.textContent||'Profil')+' · '+doc.querySelectorAll('a[href]').length+' tautan · '+(doc.getElementById('kontak')?'bagian kontak tersedia':'belum ada bagian kontak');},
       receipt:()=>'Naya dapat membuka karya dan menemukan bagian kontak di halaman profil.'
     },
@@ -78,7 +78,7 @@
         ['point','Tunjuk papan petunjuk dari meja.'],['call','Panggil nama pengunjung melalui pengeras suara.'],['escort','Minta izin untuk mendampingi ke loket B secara pribadi.']
       ].map(([v,s])=>'<label class="case-option"><input type="radio" name="escort" data-choice="action" value="'+v+'">'+s+'</label>').join('')+'</fieldset><div id="visitor-response" class="visitor-response" aria-live="polite"></div><label class="work-label" for="shift-note">Pesan serah terima untuk petugas loket B</label><textarea class="form-control" id="shift-note" rows="2" maxlength="300" data-choice="note" placeholder="Tuliskan bantuan yang dibutuhkan tanpa mencantumkan identitas pribadi."></textarea>',
       refresh:(a,f,c)=>{$('visitor-response').textContent=({point:'Ibu Sari: “Saya masih belum bisa membaca papannya. Bisa temani saya?”',call:'Ibu Sari: “Mohon jangan umumkan nama saya. Kita bisa bicara di sini saja?”',escort:'Ibu Sari: “Ya, saya bersedia. Tolong beri tahu petugas bahwa saya perlu bantuan membaca petunjuk.”'})[c.action]||'Pilih tindakan untuk melanjutkan percakapan.';},
-      checks:(a,f,c)=>[[c.action==='escort','Minta persetujuan untuk mendampingi pengunjung secara pribadi.'],[/baca|tulis|petunjuk|papan/i.test(c.note||'')&&!/sari|\d{5}/i.test(c.note||''),'Catat kebutuhan membaca petunjuk tanpa menyebut nama atau nomor identitas.']],
+      checks:(a,f,c)=>[[c.action==='escort','Minta persetujuan untuk mendampingi pengunjung secara pribadi.'],[/baca|tulis|petunjuk|papan|read|sign|directions/i.test(c.note||'')&&!/sari|\d{5}/i.test(c.note||''),'Catat kebutuhan membaca petunjuk tanpa menyebut nama atau nomor identitas.']],
       summary:(a,c)=>a.opening+' '+a.followup+(c.note?' Serah terima: '+c.note:''),
       receipt:()=>'Pengunjung menyetujui pendampingan. Petugas loket menerima catatan bantuan membaca petunjuk.'
     }

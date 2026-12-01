@@ -1,0 +1,31 @@
+/* Spacing refinement only: original ArahKarya theme and layout remain intact. */
+:root { --ak-space: 1.5rem; --ak-section-space: 2rem; }
+#main .ak-page-head { margin-top: 1.25rem !important; margin-bottom: var(--ak-section-space) !important; }
+#main .ak-page-head + .container { padding-top: .5rem; }
+#main .row { --bs-gutter-x: var(--ak-space); --bs-gutter-y: var(--ak-space); }
+#main .row.g-2 { --bs-gutter-x: .75rem; --bs-gutter-y: .75rem; }
+#main .row.g-3, #main .row.g-4, body[data-page="beranda"] #feat-title ~ .row { --bs-gutter-x: var(--ak-space); --bs-gutter-y: var(--ak-space); }
+#main .ak-section { padding-block: clamp(2.25rem, 4vw, 3.75rem); }
+#main .section-heading { margin-bottom: 1.5rem; }
+#main :is(.home-project-grid,.project-catalog,.work-grid,.mentor-grid,.room-fields,#experience-compare,.studio-next) { gap: var(--ak-space); }
+#main :is(.ak-card,.ak-card-soft,.pro-panel,.review-area,.assignment,.experience-wrap,.session-room) + :is(.ak-card,.ak-card-soft,.pro-panel,.review-area,.assignment,.experience-wrap,.session-room) { margin-top: var(--ak-space); }
+#main :is(.ak-card,.ak-card-soft,.pro-panel) + .accordion { margin-top: var(--ak-space); }
+#main :is(#result-root,#career-root,#plan-root) > section + section { margin-top: var(--ak-section-space); }
+#main :is([aria-labelledby="apps-h"],[aria-labelledby="tpl-h"],[aria-labelledby="mysched-h"],.experience-wrap,.studio-next,.review-area) { margin-top: var(--ak-section-space); }
+#main :is(.ak-thread,.ak-task,.session-item) + :is(.ak-thread,.ak-task,.session-item) { margin-top: 1rem; }
+#main .ak-quiz-card #q-options { gap: .8rem !important; }
+#main .ak-quiz-card .progress { margin-block: .65rem 1.25rem !important; }
+#main .accordion-item + .accordion-item { margin-top: .65rem; border-top: 1px solid var(--ak-border); }
+#main .accordion-item { border-radius: 12px; overflow: hidden; }
+#main .nav-tabs { margin-bottom: 1.5rem !important; }
+.ak-language { display:inline-flex; align-items:center; gap:.35rem; flex:none; color:var(--ak-text); font-size:.8rem; }
+.ak-language select { width:auto; min-width:3.8rem; padding:.42rem 1.65rem .42rem .6rem; font-size:.82rem; font-weight:600; background-color:var(--ak-card); color:var(--ak-text); border:1px solid var(--ak-border); border-radius:10px; }
+.ak-language i { font-size:1rem; }
+@media (max-width: 575.98px) { :root { --ak-space: 1rem; --ak-section-space: 1.5rem; } .ak-language i { display:none; } .ak-language select { min-width:3.4rem; padding-left:.45rem; } .ak-navbar .navbar-brand { margin-right:.3rem; } }
+@media (min-width: 992px) and (max-width: 1399.98px) {
+  .ak-navbar .nav-link { padding-inline: .55rem; font-size:.88rem; }
+  .ak-navbar .navbar-brand { margin-right:.5rem; }
+  .ak-navbar .navbar-brand img { max-width: 140px; object-fit:contain; }
+  .ak-navbar .btn { font-size:.85rem; padding-inline:.75rem; }
+}
+@media (max-width: 375px) { .ak-navbar .navbar-brand img { max-width: 122px; object-fit:contain; } .ak-navbar > .container { padding-inline:.6rem; } }

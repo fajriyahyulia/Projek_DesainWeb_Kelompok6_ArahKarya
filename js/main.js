@@ -8,6 +8,10 @@
   const AK = (window.AK = window.AK || {});
   const ui = (AK.ui = {});
 
+  ui.searchText = function (values) {
+    const english = window.AK_TRANSLATIONS || {};
+    return values.flatMap(value => [value, english[value.toLowerCase()] || '']).join(' ').toLowerCase();
+  };
   /** Escape HTML agar teks pengguna aman ditampilkan lewat innerHTML. */
   ui.esc = function (value) {
     return String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

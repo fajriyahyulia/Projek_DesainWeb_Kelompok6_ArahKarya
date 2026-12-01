@@ -9,10 +9,10 @@
   <meta name="description" content="ArahKarya membantu pelajar dan mahasiswa mengenali minat, mencoba simulasi tugas, dan merancang jalur karier.">
   <meta name="theme-color" content="#102B5C">
   <link rel="icon" type="image/png" href="assets/logo/favicon.png">
-  
-  
-  
-  <link href="assets/vendor/bootstrap.min.css" rel="stylesheet">
+
+
+
+<link href="assets/vendor/bootstrap.min.css" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
   <link href="css/components.css" rel="stylesheet">
@@ -21,18 +21,22 @@
   <script>try{const t=JSON.parse(localStorage.getItem('arahkarya_theme'));document.documentElement.dataset.bsTheme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch(e){}</script>
 <link rel="stylesheet" href="css/editorial.css">
 <link rel="stylesheet" href="css/arahkarya.css">
+<link rel="stylesheet" href="css/tema.css">
+<link rel="stylesheet" href="css/spacing.css">
+<link rel="stylesheet" href="css/final.css">
 </head>
 <body data-page="beranda">
 <div id="site-nav"></div>
 <main id="main" tabindex="-1">
 
-<div class="container"><section class="home-intro" aria-labelledby="hero-title">
+<section class="home-intro" aria-labelledby="hero-title">
 <div class="home-copy"><p class="ak-eyebrow">Eksplorasi jurusan &amp; karier</p><h1 id="hero-title">Pekerjaan apa yang ingin <em>kamu coba?</em></h1>
 <p>Mulai dari hal yang kamu sukai. Kenali minatmu, lalu rasakan sendiri seperti apa bekerja di bidang pilihanmu.</p>
 <div class="work-actions"><a href="tes-minat.html" id="cta-tes" class="btn btn-primary btn-lg">Mulai tes minat <span aria-hidden="true">→</span></a><a href="#proyek-pilihan" class="quiet-link">Coba proyek</a></div>
 <p class="home-meta">12 pertanyaan · Sekitar 8 menit · Tanpa akun</p><div id="home-resume" hidden></div></div>
-<div class="home-photo"><img src="assets/images/mahasiswa-prestasi.webp" alt="Tiga mahasiswa tersenyum sambil menunjukkan robot dan medali di meja kerja." width="1400" height="950" fetchpriority="high"></div>
+<div class="home-photo"><img src="assets/images/tim-meja-kerja.webp" alt="Tim mahasiswa berdiskusi di meja kerja dengan laptop, tablet, dan catatan." width="1536" height="1024" fetchpriority="high"></div>
 </section>
+<div class="container">
 <section id="proyek-pilihan" class="home-studio" aria-labelledby="studio-home-title"><div class="section-heading"><div><p class="ak-eyebrow">Studio praktik</p><h2 id="studio-home-title">Mulai dari satu proyek.</h2></div><a class="quiet-link" href="simulasi.html">Semua simulasi →</a></div>
 <div class="home-project-grid"><a class="featured-project" href="studio-bidang.html?bidang=desain-grafis"><img src="assets/images/kuas-warna.webp" alt="" width="1000" height="667" loading="lazy"><div><small>Desain grafis · 10 menit</small><h3>Buat poster Festival Kreatif</h3><span>Buka studio →</span></div></a>
 <div class="home-project-links" id="home-project-links"></div></div></section></div><section class="ak-section" aria-labelledby="preview-title">
@@ -77,8 +81,8 @@
 <section class="ak-section pt-0" aria-labelledby="cta-title">
   <div class="container">
     <div class="ak-card-gold p-4 p-lg-5 d-flex flex-column flex-lg-row gap-3 justify-content-between align-items-lg-center">
-      <div><h2 id="cta-title" class="mb-2">Siap menemukan arahmu?</h2><p class="mb-0 text-muted">Mulai tes 8 menit sekarang. Tidak perlu akun.</p></div>
-      <a class="btn btn-primary btn-lg" href="tes-minat.html">Mulai Tes Minat</a>
+      <div class="cta-copy"><h2 id="cta-title" class="mb-2">Siap menemukan arahmu?</h2><p class="mb-3 text-muted">Mulai tes 8 menit sekarang. Tidak perlu akun.</p><a class="btn btn-primary btn-lg" href="tes-minat.html">Mulai Tes Minat</a></div>
+      <div class="cta-photo"><img src="assets/images/rapat-tim.webp" alt="Tim berdiskusi di ruang rapat dengan jendela besar." width="1400" height="809" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -93,5 +97,8 @@
 <script src="js/projects.js"></script>
 <script src="js/home.js"></script>
 <script src="js/polish.js"></script>
+
+<script src="js/translations.js"></script>
+<script src="js/language.js"></script>
 </body>
 </html>

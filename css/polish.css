@@ -7,7 +7,6 @@ html{scroll-padding-top:90px}body{letter-spacing:-.008em;text-rendering:optimize
 .ak-reading-progress{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left center;z-index:1032;background:var(--ak-gold);pointer-events:none;transition:transform 90ms linear}.ak-back-top{position:fixed;right:20px;bottom:22px;z-index:1010;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--ak-navy);color:white;border:1px solid rgba(255,255,255,.2);box-shadow:0 8px 22px rgba(0,0,0,.17);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity 200ms ease,transform 200ms ease}.ak-back-top.is-visible{opacity:1;pointer-events:auto;transform:none}.ak-back-top:hover{color:var(--ak-gold)}
 .ak-hero{overflow:hidden}.ak-hero-inner{position:relative;z-index:1}.ak-hero-art svg{max-width:100%;height:auto}.ak-card a:not(.btn){text-underline-offset:3px}::selection{background:#ffdc86;color:#102b5c}
 @media(max-width:767.98px){h1{font-size:clamp(2rem,8vw,2.65rem)}.ak-section{padding-block:3rem}.ak-hero-inner{padding:clamp(1.5rem,5vw,2.5rem)!important}.btn-lg{min-height:50px}.ak-card-hover:hover{transform:none}.ak-back-top{bottom:16px;right:16px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media (prefers-reduced-motion:no-preference) {
   .ak-scroll-enter {animation:ak-scroll-enter 460ms cubic-bezier(.2,.72,.25,1);}
   @keyframes ak-scroll-enter {

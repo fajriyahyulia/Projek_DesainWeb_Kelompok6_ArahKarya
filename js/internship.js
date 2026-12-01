@@ -29,7 +29,7 @@
     const q = $('j-q').value.trim().toLowerCase(); const fl = $('j-field').value; const ty = $('j-type').value; const lv = $('j-level').value;
     const remote = $('j-remote').checked; const near = $('j-near').checked; const city = $('j-city').value;
     let list = AK.JOBS.filter((j) => {
-      if (q && !(j.title + ' ' + j.company + ' ' + j.skills.join(' ') + ' ' + j.desc).toLowerCase().includes(q)) return false;
+      if (q && !AK.ui.searchText([j.title, j.company, ...j.skills, j.desc]).includes(q)) return false;
       if (fl && j.field !== fl) return false; if (ty && j.type !== ty) return false; if (lv && j.level !== lv) return false;
       if (remote && j.mode !== 'Remote') return false;
       if (near && city && j.city !== city) return false;

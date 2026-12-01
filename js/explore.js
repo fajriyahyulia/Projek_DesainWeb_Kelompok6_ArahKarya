@@ -13,7 +13,7 @@
     const q = $('f-q').value.trim().toLowerCase();
     const jenjang = $('f-jenjang').value; const level = $('f-level').value; const dur = $('f-dur').value; const sort = $('f-sort').value;
     let list = AK.FIELDS.filter((f) => {
-      const hay = (f.name + ' ' + f.desc + ' ' + f.skills.join(' ') + ' ' + f.tools.join(' ')).toLowerCase();
+      const hay = AK.ui.searchText([f.name, f.desc, ...f.skills, ...f.tools]);
       if (q && !hay.includes(q)) return false;
       if (jenjang && !f.jenjang.includes(jenjang)) return false;
       if (level && f.level !== level) return false;

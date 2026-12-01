@@ -1,0 +1,48 @@
+/* Final QA: keep the original design, improve contrast, spacing and responsiveness. */
+.ak-navbar > .container, .offcanvas-backdrop.show, .home-copy .ak-eyebrow { backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+.ak-navbar > .container { background:#fff; }
+[data-bs-theme="dark"] .ak-navbar > .container { background:#0e1d36; }
+body[data-page="beranda"] .home-photo img { animation:none !important; transform:scale(1.03); will-change:auto; }
+body[data-page="beranda"] .home-copy { transform:none; opacity:1; will-change:auto; }
+body[data-page="beranda"] .ak-card-gold::before, body[data-page="login"] .ak-card-soft::before { animation:none; }
+#main .ak-page-head + .container > .row:first-child { margin-top:0; }
+#main .ak-page-head + .container { padding-top:0; }
+#main .ak-dots { display:grid; grid-template-columns:repeat(auto-fit,minmax(40px,1fr)); gap:.5rem; }
+#main .ak-dot { width:100%; min-height:40px; height:auto; }
+#main .ak-dot.is-current { color:#fff !important; }
+#main .ak-dot.is-current.is-answered { box-shadow:inset 0 -3px 0 #ffbd38; }
+#main .ak-quiz-card, #main .ak-card-soft, #main .pro-panel { min-width:0; }
+#main .ak-quiz-card:hover, #main .ak-card-soft:hover, #main .ak-card:focus-within { transform:none; }
+#main .ak-option label { min-height:48px; }
+.ak-language select { min-height:42px; }
+[data-bs-theme="dark"] :is(.field-icon,.studio-choice-icon) { background:#233f67 !important; color:#e1efff !important; }
+[data-bs-theme="dark"] body:not([data-page="beranda"]) :is(.ak-icon-box,.ak-job-logo) { background:#233f67 !important; color:#e1efff !important; }
+[data-bs-theme="dark"] body:not([data-page="beranda"]) :is(.form-control,.form-select) { background-color:#0c1a31; color:#e8f0ff; border-color:#365273; }
+[data-bs-theme="dark"] :is(.form-control,.form-select)::placeholder { color:#a5b8d2; opacity:1; }
+[data-bs-theme="dark"] body:not([data-page="beranda"]) :is(.form-control,.form-select):focus { background-color:#10223e; color:#fff; border-color:#8ecbff; }
+[data-bs-theme="dark"] body:not([data-page="beranda"]) .form-select option { background:#10223e; color:#e8f0ff; }
+[data-bs-theme="dark"] .ak-language select { background-color:#10223e; color:#e8f0ff; }
+[data-bs-theme="dark"] body:not([data-page="beranda"]) .btn-primary:focus-visible, [data-bs-theme="dark"] body:not([data-page="beranda"]) .btn-primary:active { color:#0c1f45 !important; }
+:where(a,button,input,select,textarea):focus-visible { outline:2px solid #327dc4; outline-offset:3px; }
+[data-bs-theme="dark"] :where(a,button,input,select,textarea):focus-visible { outline-color:#8ecbff; }
+@media (min-width:992px) and (max-width:1199.98px) {
+  .ak-navbar .navbar-nav { display:none !important; }
+  .ak-navbar .navbar-toggler { display:inline-flex !important; }
+  .ak-navbar .order-lg-3 > .d-lg-block { display:none !important; }
+}
+@media (max-width:575.98px) {
+  #main .ak-dots { grid-template-columns:repeat(6,minmax(0,1fr)); }
+  #main .ak-dot { min-height:38px; }
+  #main .ak-page-head { margin-bottom:1.5rem !important; }
+  #main .ak-page-head + .container > .row:first-child { margin-top:0; }
+  .ak-navbar .navbar-brand { min-width:0; }
+  .ak-navbar .navbar-brand img { max-width:clamp(108px,36vw,145px); height:auto; }
+  .ak-navbar .order-lg-3 { flex:none; gap:.35rem !important; }
+}
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; } }
+
+/* Google Fonts: satu keluarga font untuk seluruh antarmuka. */
+:root { --bs-font-sans-serif: var(--ak-font); }
+body, button, input, select, textarea, optgroup, .btn, .form-control, .form-select, .dropdown-menu, .offcanvas, .modal, .tooltip, .popover { font-family: var(--ak-font); }
+/* Font monospace untuk editor kode dan Bootstrap Icons tetap dipertahankan. */
+.lab-code, #p-csv { font-family: var(--bs-font-monospace); }

@@ -2,6 +2,14 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const starterHTML = '<article class="profile">\n  <h1>Naya Putri</h1>\n  <p>Saya suka merancang antarmuka.</p>\n  <a href="#karya">Lihat karya saya</a>\n</article>';
+  const starterEnglish = starterHTML.replace('Saya suka merancang antarmuka.', 'I enjoy designing interfaces.').replace('Lihat karya saya', 'View my work');
+  const localizedStarter = () => document.documentElement.lang === 'en' ? starterEnglish : starterHTML;
+  document.addEventListener('ak-language-change', () => {
+    if ([starterHTML, starterEnglish].includes($('lab-html').value)) {
+      $('lab-html').value = localizedStarter();
+      render();
+    }
+  });
   const starterCSS = 'body { margin: 0; padding: 16px; font-family: system-ui; background: #f1eee8; color: #192e46; }\n.profile { box-sizing: border-box; width: 480px; margin: auto; padding: 28px; background: white; border-top: 5px solid #bd8839; }\na { color: #164978; }';
   const key='arahkarya_frontend_lab', saved=AK.storage.get(key,{}) || {};
   $('lab-html').value=saved.html ?? starterHTML;$('lab-css').value=saved.css ?? starterCSS;
@@ -17,7 +25,7 @@
   const update=AK.ui.debounce(render,180);
   ['lab-html','lab-css'].forEach(id=>$(id).oninput=()=>{AK.storage.set(key,AK.readArtifact());update();});
   $('lab-width').onchange=e=>{$('lab-preview').style.width=e.target.value;};
-  $('lab-reset').onclick=()=>AK.ui.confirm({title:'Kembalikan kode awal?',body:'Perubahan kode di studio ini akan diganti dengan contoh awal.',okText:'Kembalikan',onOk:()=>{$('lab-html').value=starterHTML;$('lab-css').value=starterCSS;render();$('work-pane').dispatchEvent(new Event('studio-edit'));}});
+  $('lab-reset').onclick=()=>AK.ui.confirm({title:'Kembalikan kode awal?',body:'Perubahan kode di studio ini akan diganti dengan contoh awal.',okText:'Kembalikan',onOk:()=>{$('lab-html').value=localizedStarter();$('lab-css').value=starterCSS;render();$('work-pane').dispatchEvent(new Event('studio-edit'));}});
   AK.readArtifact=()=>({html:$('lab-html').value,css:$('lab-css').value});
   function measure(doc,width){
     return new Promise(resolve=>{

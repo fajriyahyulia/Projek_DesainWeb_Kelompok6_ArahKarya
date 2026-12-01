@@ -31,7 +31,7 @@
       state.values[i] = Number(inp.value); state.current = i; persist(); warn(''); renderChrome();
     }));
     $('q-dots').innerHTML = Q().map((_, k) => {
-      const cls = k === i ? 'is-current' : (state.values[k] !== undefined ? 'is-done' : '');
+      const cls = (k === i ? 'is-current ' : '') + (state.values[k] !== undefined ? (k === i ? 'is-answered' : 'is-done') : '');
       return '<button type="button" class="ak-dot ' + cls + '" data-go="' + k + '" aria-label="Pertanyaan ' + (k + 1) + (state.values[k] !== undefined ? ', sudah dijawab' : ', belum dijawab') + '"' + (k === i ? ' aria-current="step"' : '') + '>' + (k + 1) + '</button>';
     }).join('');
     $('q-dots').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => go(Number(b.dataset.go))));
@@ -44,6 +44,8 @@
     $('q-dots').querySelectorAll('button').forEach((b, k) => {
       b.classList.toggle('is-done', k !== state.current && state.values[k] !== undefined);
       b.classList.toggle('is-current', k === state.current);
+      b.classList.toggle('is-answered', k === state.current && state.values[k] !== undefined);
+      b.setAttribute('aria-label', 'Pertanyaan ' + (k + 1) + (state.values[k] !== undefined ? ', sudah dijawab' : ', belum dijawab'));
     });
   }
   function go(k) { state.current = Math.max(0, Math.min(Q().length - 1, k)); persist(); warn(''); render(); $('q-text').scrollIntoView({ block: 'center', behavior: 'auto' }); }
@@ -72,11 +74,12 @@
   AK.ui.onReady(function () {
     const saved = AK.storage.get(AK.KEYS.answers, null);
     if (saved && saved.values) {
-      state.values = saved.values;
+      state.values = Object.fromEntries(Object.entries(saved.values).filter(([k,v]) => /^\d+$/.test(k) && Number(k) < Q().length && Number.isInteger(v) && v >= 0 && v < Q()[Number(k)].options.length));
       const first = firstUnanswered();
       state.current = typeof saved.current === 'number' ? saved.current : (first === -1 ? 0 : first);
       if (answeredCount() > 0 && answeredCount() < Q().length && typeof saved.current !== 'number') state.current = first;
     }
+    state.current = Number.isInteger(state.current) ? Math.max(0, Math.min(Q().length - 1, state.current)) : 0;
     if (AK.ui.getResult()) {
       const quiz = $('quiz');
       const note = document.createElement('div');

@@ -58,16 +58,21 @@
       }
       return result;
     }
+    function displayLayer(k) {
+      const value = state[k];
+      return document.documentElement.lang === 'en' && value === base[k]
+        ? (window.AK_TRANSLATIONS?.[value.toLowerCase()] || value) : value;
+    }
     function art() {
       const [bg, accent] = palettes[state.theme] || palettes[0];
       const text = layers.map((k,i) => {
         const x=state.positions[k][0]*7.2, y=state.positions[k][1]*9.6, size=state.sizes[k];
         return '<text data-layer="'+k+'" x="'+x+'" y="'+y+'" font-family="'+esc(state.font)+'" font-weight="bold" font-size="'+size+'" fill="'+(i===0?accent:'white')+'" dominant-baseline="hanging">'+
-          lines(state[k],size,x).map((s,n)=>'<tspan x="'+x+'" dy="'+(n?size*1.12:0)+'">'+esc(s)+'</tspan>').join('')+'</text>';
+          lines(displayLayer(k),size,x).map((s,n)=>'<tspan x="'+x+'" dy="'+(n?size*1.12:0)+'">'+esc(s)+'</tspan>').join('')+'</text>';
       }).join('');
       const photo=typeof state.photo==='string' && state.photo.startsWith('data:image/jpeg;base64,') ? '<image href="'+esc(state.photo)+'" x="0" y="130" width="720" height="575" preserveAspectRatio="xMidYMid slice"/><rect x="0" y="130" width="720" height="575" fill="'+bg+'" opacity=".72"/>' : '';
       return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 960" width="720" height="960"><rect width="720" height="960" fill="'+bg+'"/><g stroke="'+accent+'" fill="none" opacity=".57" stroke-width="4">'+
-        [115,142,169,196,223,250,277].map(r=>'<circle cx="620" cy="590" r="'+r+'"/>').join('')+'</g>'+photo+'<path d="M58 121H662 M58 714H662" stroke="'+accent+'"/><text x="58" y="95" font-family="sans-serif" font-size="19" fill="'+accent+'" letter-spacing="4">AGENDA KAMPUS</text>'+text+'</svg>';
+        [115,142,169,196,223,250,277].map(r=>'<circle cx="620" cy="590" r="'+r+'"/>').join('')+'</g>'+photo+'<path d="M58 121H662 M58 714H662" stroke="'+accent+'"/><text x="58" y="95" font-family="sans-serif" font-size="19" fill="'+accent+'" letter-spacing="4">'+(document.documentElement.lang === 'en' ? 'CAMPUS EVENTS' : 'AGENDA KAMPUS')+'</text>'+text+'</svg>';
     }
     function draw() {
       $('poster').innerHTML = art();
@@ -83,6 +88,7 @@
         $('p-layer').selectedIndex=layers.indexOf(active);
         $('layer-edit').innerHTML=input(active,'Teks '+labels[layers.indexOf(active)].toLowerCase())+
           '<label for="p-size" class="work-label">Ukuran huruf</label><input class="form-range" id="p-size" type="range" min="16" max="96" value="'+state.sizes[active]+'">';
+        $('p-'+active).value = displayLayer(active);
         $('p-'+active).addEventListener('beforeinput', snapshot);
         $('p-'+active).oninput=e=>{state[active]=e.target.value; save(); draw();};
         $('p-size').oninput=e=>{snapshot();state.sizes[active]=Number(e.target.value);save();draw();};
@@ -123,6 +129,7 @@
       canvas.onkeydown=e=>{const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!delta)return;e.preventDefault();snapshot();const p=state.positions[active];move(p[0]+delta[0],p[1]+delta[1]);save();};
       draw();
     }
+    document.addEventListener("ak-language-change", editor);
     editor();
     return () => {
       const boxes=Array.from($('poster').querySelectorAll('text[data-layer]'),n=>n.getBBox());
@@ -271,7 +278,7 @@
     controls(select('audience','Audiens',['Mahasiswa baru','Mahasiswa tingkat akhir','Masyarakat umum'])+select('channel','Kanal',['Instagram','LinkedIn','WhatsApp'])+input('headline','Judul ajakan')+input('caption','Isi pesan',true)+input('cta','Langkah pendaftaran')+buttons(['export','Unduh naskah']),'Pratinjau pesan');
     function draw(){const channel=state.channel;$('project-preview').innerHTML='<div class="campaign-card channel-'+['Instagram','LinkedIn','WhatsApp'].indexOf(channel)+'"><small>'+esc(channel)+' · Kelas Berbagi</small><h3>'+esc(state.headline||'Judul ajakanmu')+'</h3><p>'+esc(state.caption||'Isi pesan untuk calon relawan akan muncul di sini.')+'</p><strong>'+esc(state.cta||'Langkah berikutnya')+'</strong></div><p class="work-tip">Audiens · '+esc(state.audience)+'</p>';}
     bind(['headline','caption','cta','audience','channel'],draw);draw();$('p-export').onclick=()=>download([state.channel+' · '+state.audience,state.headline,state.caption,state.cta].join('\n\n'),'Ajakan-relawan.txt','text/plain');
-    return ()=>[[state.headline.trim().length>=6,'Buat judul ajakan yang dapat berdiri sendiri.'],[/sabtu/i.test(state.caption) && /kelas|belajar|ajar|damping|berbagi/i.test(state.caption),'Ceritakan kegiatan kelas dan sebutkan hari Sabtu dalam pesan.'],[/daftar|isi|hubungi|kirim|klik|buka/i.test(state.cta),'Gunakan tindakan pendaftaran yang jelas, misalnya “Isi formulir di bio”.']];
+    return ()=>[[state.headline.trim().length>=6,'Buat judul ajakan yang dapat berdiri sendiri.'],[/sabtu|saturday/i.test(state.caption) && /kelas|belajar|ajar|damping|berbagi|class|learn|teach|workshop/i.test(state.caption),'Ceritakan kegiatan kelas dan sebutkan hari Sabtu dalam pesan.'],[/daftar|isi|hubungi|kirim|klik|buka|sign up|register|fill|contact|send|click|open/i.test(state.cta),'Gunakan tindakan pendaftaran yang jelas, misalnya “Isi formulir di bio”.']];
   }
   function service(){
     const privateOffer='Ajak berbicara di tempat lebih privat',openOffer='Tanyakan detail sensitif di depan antrean';
@@ -302,7 +309,7 @@
     post('p-privacy-send',()=>{if(![privateOffer,openOffer].includes(state.privacy))return 'Pilih satu tindakan.';state.sharedPrivacy=state.privacy;if(state.privacy===openOffer)state.sentFollowup='';return '';});
     post('p-next-send',()=>{if(!state.followup.trim())return 'Tulis petunjuk untuk pengunjung dahulu.';state.sentFollowup=state.followup.trim();return '';});
     draw();
-    return ()=>[[state.sentOpening && state.sentOpening===state.opening.trim() && state.sentOpening.split(/\s+/).length>=5,'Kirim kalimat pembuka yang menanggapi pengunjung.'],[state.sharedPrivacy===privateOffer && state.privacy===privateOffer,'Lakukan tindakan yang menjaga privasi pengunjung.'],[state.sentFollowup && state.sentFollowup===state.followup.trim() && /loket|antar|damping|tunjuk|hubung|petugas/i.test(state.sentFollowup),'Kirim petunjuk tujuan atau tawaran pendampingan.']];
+    return ()=>[[state.sentOpening && state.sentOpening===state.opening.trim() && state.sentOpening.split(/\s+/).length>=5,'Kirim kalimat pembuka yang menanggapi pengunjung.'],[state.sharedPrivacy===privateOffer && state.privacy===privateOffer,'Lakukan tindakan yang menjaga privasi pengunjung.'],[state.sentFollowup && state.sentFollowup===state.followup.trim() && /loket|antar|damping|tunjuk|hubung|petugas|desk|accompany|show|contact|staff|guide/i.test(state.sentFollowup),'Kirim petunjuk tujuan atau tawaran pendampingan.']];
   }
 
   const studios={'desain-grafis':poster,'analisis-data':dataStudio,'analisis-bisnis':sprint,'konten-komunikasi':campaign,'studi-kasus-kesehatan':service};

@@ -63,7 +63,7 @@
       : guestLoginLink('login-link');
     return '<a class="skip-link" href="#main">Lewati ke konten utama</a>'
       + '<nav class="navbar navbar-expand-lg ak-navbar sticky-top" aria-label="Navigasi utama"><div class="container">'
-      + '<a class="navbar-brand" href="index.html" aria-label="ArahKarya, ke beranda"><img class="ak-brand-logo" src="assets/logo/arahkarya-logo.png" alt="ArahKarya" width="160" height="44"></a>'
+      + '<a class="navbar-brand" href="index.html" aria-label="ArahKarya, ke beranda"><img class="ak-brand-logo logo-on-light" src="assets/logo/arahkarya-logo.png" alt="ArahKarya" width="160" height="44"><img class="ak-brand-logo logo-on-dark" src="assets/logo/arahkarya-logo-light.png" alt="" width="160" height="44" aria-hidden="true"></a>'
       + '<div class="d-flex align-items-center gap-2 order-lg-3">'
       + '<div class="d-none d-lg-block">' + account + '</div>'
       + '<button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false" id="menu-trigger" aria-label="Buka menu"><i class="bi bi-list fs-4" aria-hidden="true"></i></button></div>'
@@ -77,7 +77,7 @@
       ? '<li><a href="hasil.html">Hasil saya</a></li><li><a href="rencana-belajar.html">Rencana Saya</a></li><li><a href="komunitas.html">Konsultasi & Forum</a></li><li><a href="magang.html">Magang & Lowongan</a></li>'
       : '<li><a href="' + esc(AK.access.loginUrl(AK.access.returnTo)) + '">Masuk</a></li><li><a href="' + esc(AK.access.loginUrl(AK.access.returnTo, true)) + '">Daftar</a></li>';
     return '<footer class="ak-footer"><div class="container py-5"><div class="row g-4">'
-      + '<div class="col-lg-5"><img class="ak-footer-logo mb-3" src="assets/logo/arahkarya-logo.png" alt="ArahKarya" width="160" height="44"><p class="mb-2">Kenali Diri, Rancang Masa Depanmu.</p><p class="small mb-0">Platform eksplorasi pendidikan, minat, bakat, keterampilan, dan karier. Proyek mata kuliah Desain Web, PTIK UNS.</p></div>'
+      + '<div class="col-lg-5"><img class="ak-footer-logo mb-3" src="assets/logo/arahkarya-logo-light.png" alt="ArahKarya" width="160" height="44"><p class="mb-2">Kenali Diri, Rancang Masa Depanmu.</p><p class="small mb-0">Platform eksplorasi pendidikan, minat, bakat, keterampilan, dan karier. Proyek mata kuliah Desain Web, PTIK UNS.</p></div>'
       + '<div class="col-6 col-lg-3"><h2>Jelajahi</h2><ul class="list-unstyled mb-0 d-grid gap-2"><li><a href="tes-minat.html">Tes Minat</a></li><li><a href="hasil.html">Hasil & Rekomendasi</a></li><li><a href="jelajahi.html">Jelajahi Bidang</a></li><li><a href="simulasi.html">Simulasi Tugas</a></li><li><a href="jalur-karier.html">Jalur Karier</a></li></ul></div>'
       + '<div class="col-6 col-lg-4"><h2>' + (signedIn ? 'Ruang saya' : 'Akun') + '</h2><ul class="list-unstyled mb-0 d-grid gap-2">' + accountLinks + '</ul></div>'
       + '</div><hr class="my-4"><div class="d-flex flex-column flex-md-row justify-content-between gap-3 small"><span>Tes bukan diagnosis psikologis.</span>'

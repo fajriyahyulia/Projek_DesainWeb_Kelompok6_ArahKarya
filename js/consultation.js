@@ -112,7 +112,7 @@
     const transcript=`<div class="consult-chat"><div><small>${esc(m.name)}</small><p>${esc(script.question)}</p></div>
       ${branch?'<div class="my-turn"><small>Kamu</small><p>'+esc(branch[0])+'</p></div><div><small>'+esc(m.name)+'</small><p>'+esc(branch[1])+'</p></div>':''}</div>`;
     if(s.stage==='complete'){
-      panel('Rangkuman sesi dengan '+m.name,`<dl class="consult-summary"><dt>Bidang pilihan</dt><dd>${esc(f.name)}</dd>${s.note?'<dt>Catatan awalmu</dt><dd>'+esc(s.note)+'</dd>':''}
+      panel('Rangkuman sesi dengan '+m.name,`<dl class="consult-summary"><dt>Bidang pilihan</dt><dd>${esc(f.name)}</dd>${s.note?'<dt>Catatan awalmu</dt><dd translate="no">'+esc(s.note)+'</dd>':''}
       <dt>Hal yang dibahas</dt><dd>${esc(branch?.[0]||'')}</dd><dt>Saran mentor</dt><dd>${esc(branch?.[1]||'')}</dd>
       <dt>Langkah yang kamu pilih</dt><dd>${esc(s.next)}</dd></dl><div class="session-actions"><a class="btn btn-primary" href="${AK.ui.studioUrl(f.id)}">Coba studio ${esc(f.name)}</a><a class="btn btn-outline-primary" href="rencana-belajar.html?bidang=${f.id}&amp;sesi=${encodeURIComponent(s.id)}">Susun rencana belajar</a></div>`);
     }else if(!branch){
