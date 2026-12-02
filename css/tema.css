@@ -348,11 +348,11 @@ body[data-page="beranda"] .home-intro::after { display: none; }
 
 /* Banner judul halaman dalam */
 .ak-page-head { position: relative; isolation: isolate; margin-top: 1.1rem; margin-bottom: 1.6rem; padding: clamp(1.6rem, 3.4vw, 2.6rem) calc(12px + clamp(1.2rem, 3.4vw, 2.6rem)) clamp(1.5rem, 3vw, 2.2rem) !important; color: #e6f0ff; }
-.ak-page-head::before { content: ''; position: absolute; z-index: -1; inset: 0 12px; border-radius: var(--r-xl); background: radial-gradient(55% 140% at 100% 0%, rgb(142 203 255 / .38), transparent 62%), radial-gradient(45% 120% at 0% 100%, rgb(255 181 27 / .20), transparent 65%), linear-gradient(115deg, transparent 40%, rgb(255 255 255 / .06) 50%, transparent 60%), var(--grad); box-shadow: var(--glow); }
-.ak-page-head::after { content: ''; position: absolute; z-index: -1; left: calc(12px + 2.2rem); bottom: 0; width: 5.5rem; height: 5px; border-radius: 5px 5px 0 0; background: var(--gold); }
+.ak-page-head::before { content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); border-radius: 0 0 var(--r-xl) var(--r-xl); background: radial-gradient(55% 140% at 100% 0%, rgb(142 203 255 / .38), transparent 62%), linear-gradient(115deg, transparent 40%, rgb(255 255 255 / .06) 50%, transparent 60%), var(--grad); box-shadow: var(--glow); }
+.ak-page-head::after { content: none; }
 .ak-page-head h1, .ak-page-head h2 { color: #fff !important; }
 .ak-page-head p, .ak-page-head .ak-lead, .ak-page-head .text-muted { color: #d3e4fb !important; }
-.ak-page-head .ak-eyebrow, .ak-page-head .eyebrow { color: var(--gold) !important; }
+.ak-page-head .ak-eyebrow, .ak-page-head .eyebrow { color: #a9d6ff !important; }
 .ak-page-head .breadcrumb { margin-bottom: .9rem; }
 .ak-page-head .breadcrumb a { color: #bcd6f5; }
 .ak-page-head .breadcrumb-item.active, .ak-page-head .breadcrumb-item + .breadcrumb-item::before { color: #e6f0ff; }
@@ -403,7 +403,7 @@ body[data-page="beranda"] .ak-card:hover [class*="bi-"] { transform: scale(1.15)
 
 /* Panel gelap (login, studio) */
 .ak-panel-dark, .login-panel, .project-header { background: var(--grad) !important; }
-@media (max-width: 575.98px) { .ak-page-head { padding-inline: calc(12px + 1.1rem) !important; } .ak-page-head::before { border-radius: var(--r-lg); } }
+@media (max-width: 575.98px) { .ak-page-head { padding-inline: calc(12px + 1.1rem) !important; } .ak-page-head::before { border-radius: 0 0 var(--r-lg) var(--r-lg); } }
 @media (prefers-reduced-motion: reduce) { .btn-primary::after { display: none; } }
 
 /* ==========================================================================
