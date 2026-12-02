@@ -80,3 +80,12 @@ body[data-page="beranda"] .ak-card-gold .cta-photo::after { background: linear-g
 html body :is(.btn, button, [type="button"], [type="submit"], [type="reset"], [role="button"], .navbar-toggler, .ak-dot, .btn-close, .ak-drawer-close, .ak-back-to-top, .nav-tabs .nav-link, .nav-pills .nav-link),
 html body .input-group > .btn,
 html body .ak-navbar #login-link { border-radius: 0 !important; }
+
+.ak-cta-band { background: var(--ak-navy); color: #fff; margin-top: 1.5rem; padding-block: clamp(2.25rem, 1.5rem + 3vw, 3.5rem); }
+.ak-cta-band h2 { color: #fff; }
+.btn-white-ak {
+  --bs-btn-bg: #fff; --bs-btn-border-color: #fff; --bs-btn-color: var(--ak-navy);
+  --bs-btn-hover-bg: #E8F1FB; --bs-btn-hover-border-color: #E8F1FB; --bs-btn-hover-color: var(--ak-navy);
+  --bs-btn-active-bg: #D5E4F7; --bs-btn-active-border-color: #D5E4F7; --bs-btn-active-color: var(--ak-navy);
+  font-weight: 700;
+}
