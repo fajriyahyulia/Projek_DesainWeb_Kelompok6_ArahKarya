@@ -52,3 +52,11 @@ body, button, input, select, textarea, optgroup, .btn, .form-control, .form-sele
 .ak-page-head::after { content: none !important; display: none !important; }
 .ak-page-head .ak-eyebrow, .ak-page-head .eyebrow { color: #a9d6ff !important; }
 @media (max-width: 575.98px) { .ak-page-head::before { border-radius: 0 0 var(--r-lg) var(--r-lg) !important; } }
+
+/* ===== Navbar: selebar layar penuh (ujung ke ujung) ===== */
+.ak-navbar { padding: .5rem 0 !important; background: #fff !important; border-bottom: 1px solid var(--line) !important; border-radius: 0 !important; box-shadow: 0 10px 30px -24px rgb(16 43 92 / .5) !important; }
+[data-bs-theme="dark"] .ak-navbar { background: #0e1d36 !important; }
+.ak-navbar.is-scrolled { padding: .3rem 0 !important; box-shadow: 0 14px 34px -22px rgb(16 43 92 / .6) !important; }
+.ak-navbar > .container { width: 100% !important; max-width: 1320px; padding: .25rem 1rem !important; background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+/* Banner halaman menempel langsung di bawah navbar (tanpa celah) */
+#main .ak-page-head { margin-top: 0 !important; }
