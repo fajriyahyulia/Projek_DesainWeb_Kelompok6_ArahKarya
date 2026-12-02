@@ -66,3 +66,12 @@ body[data-page="beranda"] .home-project-grid { container-type: inline-size; }
 body[data-page="beranda"] .home-project-links { margin-right: calc((100cqw - 100vw) / 2); }
 body[data-page="beranda"] .home-project-links a,
 body[data-page="beranda"] .home-project-links a:first-child { border-right: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; padding-right: 1.75rem; }
+
+/* ===== Beranda: CTA bawah selebar layar, foto di kiri dan teks di kanan ===== */
+body[data-page="beranda"] .ak-card-gold { margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); border-radius: 0 !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+body[data-page="beranda"] .ak-card-gold .cta-photo { order: -1; }
+body[data-page="beranda"] .ak-card-gold .cta-photo::after { background: linear-gradient(270deg, var(--panel), transparent 45%); }
+@media (max-width: 767.98px) {
+  body[data-page="beranda"] .ak-card-gold { grid-template-columns: minmax(0, 1fr); }
+  body[data-page="beranda"] .ak-card-gold .cta-photo::after { background: linear-gradient(0deg, var(--panel), transparent 45%); }
+}
