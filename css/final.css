@@ -60,3 +60,9 @@ body, button, input, select, textarea, optgroup, .btn, .form-control, .form-sele
 .ak-navbar > .container { width: 100% !important; max-width: 1320px; padding: .25rem 1rem !important; background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
 /* Banner halaman menempel langsung di bawah navbar (tanpa celah) */
 #main .ak-page-head { margin-top: 0 !important; }
+
+/* ===== Beranda: daftar proyek memanjang sampai tepi kanan layar ===== */
+body[data-page="beranda"] .home-project-grid { container-type: inline-size; }
+body[data-page="beranda"] .home-project-links { margin-right: calc((100cqw - 100vw) / 2); }
+body[data-page="beranda"] .home-project-links a,
+body[data-page="beranda"] .home-project-links a:first-child { border-right: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; padding-right: 1.75rem; }
