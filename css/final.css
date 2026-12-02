@@ -46,3 +46,10 @@ body[data-page="beranda"] .ak-card-gold::before, body[data-page="login"] .ak-car
 body, button, input, select, textarea, optgroup, .btn, .form-control, .form-select, .dropdown-menu, .offcanvas, .modal, .tooltip, .popover { font-family: var(--ak-font); }
 /* Font monospace untuk editor kode dan Bootstrap Icons tetap dipertahankan. */
 .lab-code, #p-csv { font-family: var(--bs-font-monospace); }
+
+
+/* ===== Banner halaman: latar biru selebar layar, tanpa aksen emas ===== */
+.ak-page-head::before { top: 0 !important; bottom: 0 !important; left: 50% !important; right: auto !important; width: 100vw !important; transform: translateX(-50%) !important; border-radius: 0 0 var(--r-xl) var(--r-xl) !important; background: radial-gradient(55% 140% at 100% 0%, rgb(142 203 255 / .38), transparent 62%), linear-gradient(115deg, transparent 40%, rgb(255 255 255 / .06) 50%, transparent 60%), var(--grad) !important; }
+.ak-page-head::after { content: none !important; display: none !important; }
+.ak-page-head .ak-eyebrow, .ak-page-head .eyebrow { color: #a9d6ff !important; }
+@media (max-width: 575.98px) { .ak-page-head::before { border-radius: 0 0 var(--r-lg) var(--r-lg) !important; } }
