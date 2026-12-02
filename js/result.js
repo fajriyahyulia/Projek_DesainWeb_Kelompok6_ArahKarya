@@ -31,6 +31,7 @@
   }
 
   function emptyState(root) {
+     const cta = document.getElementById('result-cta'); if (cta) cta.innerHTML = '';
     root.innerHTML = '<div class="ak-empty"><i class="bi bi-clipboard2-pulse ak-empty-icon" aria-hidden="true"></i><h2 class="h4 mt-3">Kamu belum menyelesaikan tes</h2><p class="text-muted mx-auto" style="max-width:46ch">Hasil dan rekomendasi muncul setelah kamu menjawab 12 pertanyaan tes minat. Hanya sekitar 8 menit.</p><a class="btn btn-primary btn-lg" href="tes-minat.html">Mulai Tes Minat</a></div>';
   }
 
@@ -93,7 +94,8 @@
     html += '<section class="ak-card p-4 mb-4" id="bandingkan" aria-labelledby="cmp-h"><h2 id="cmp-h" class="h4 mb-3">Bandingkan jurusan</h2><div class="row g-3 mb-3"><div class="col-md-6"><label for="cmp-a" class="form-label">Jurusan A</label><select class="form-select" id="cmp-a">' + opts(top3[0].id) + '</select></div><div class="col-md-6"><label for="cmp-b" class="form-label">Jurusan B</label><select class="form-select" id="cmp-b">' + opts(top3[1].id) + '</select></div></div><div id="cmp-out" aria-live="polite"></div></section>';
 
     // Langkah berikutnya
-    html += '<section class="ak-hero p-4 p-lg-5 mb-2" aria-labelledby="next-h"><h2 id="next-h" class="h4 text-white mb-2">Langkah eksplorasi berikutnya</h2><p class="mb-4" style="color:#DCE7F8">Cobalah bidang ' + esc(tf.name) + ' lewat simulasi, lalu susun rencana belajarmu.</p><div class="d-flex flex-wrap gap-2 ak-btn-stack-mobile"><a class="btn btn-gold" href="' + AK.ui.studioUrl(topField) + '"><i class="bi bi-lightning-charge me-1" aria-hidden="true"></i>Coba Simulasi</a><a class="btn btn-gold" href="rencana-belajar.html?bidang=' + topField + '"><i class="bi bi-calendar-check me-1" aria-hidden="true"></i>Buat Rencana 30 Hari</a><a class="btn btn-outline-light-ak" href="komunitas.html#konsultasi"><i class="bi bi-chat-dots me-1" aria-hidden="true"></i>Tanya Konselor</a><a class="btn btn-outline-light-ak" href="magang.html?bidang=' + topField + '"><i class="bi bi-briefcase me-1" aria-hidden="true"></i>Cari Magang</a></div></section>';
+    const cta = document.getElementById('result-cta');
+    if (cta) cta.innerHTML = '<section class="ak-cta-band" ...>...</section>';
 
     root.innerHTML = html;
 
